@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { StackedPhotoCards } from "./stacked-photo-cards";
 
 export interface GalleryItemData {
   src: string;
@@ -60,8 +61,11 @@ export const ExpandableGallery: React.FC<ExpandableGalleryProps> = ({
 
   return (
     <div className={className}>
-      {/* Horizontal Expandable Gallery */}
-      <div className="flex w-full gap-3 h-[500px] md:h-[650px]">
+      {/* Celular: tarjetas que se apilan al hacer scroll (sin hover) */}
+      <StackedPhotoCards items={items} className="md:hidden" />
+
+      {/* Escritorio: galería horizontal que se expande al pasar el mouse */}
+      <div className="hidden w-full gap-3 md:flex md:h-[650px]">
         {items.map((item, index) => (
           <motion.div
             key={index}

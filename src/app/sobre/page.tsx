@@ -50,7 +50,7 @@ export default function SobrePage() {
 
       <section className="px-6 py-20 sm:px-8 md:py-28">
         <div className="mx-auto max-w-[1500px]">
-          <h2 className="mb-14 text-5xl font-bold uppercase leading-[0.86] tracking-[-0.06em] text-blue sm:text-7xl">
+          <h2 className="mb-10 text-5xl font-bold md:mb-14 uppercase leading-[0.86] tracking-[-0.06em] text-blue sm:text-7xl">
             Más que mirar, vivir
           </h2>
           <ExpandableGallery
