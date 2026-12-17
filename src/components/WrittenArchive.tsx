@@ -1,9 +1,5 @@
-"use client";
-
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import type { Category } from "@/lib/types";
 
 export type ArchivePost = {
@@ -13,6 +9,15 @@ export type ArchivePost = {
   date: string;
   category: Category;
   coverImage?: string;
+};
+
+const categoryLabels: Record<Category, string> = {
+  viajes: "Viajes",
+  libros: "Libros",
+  arte: "Arte",
+  historia: "Historia",
+  peliculas: "Películas",
+  reflexiones: "Reflexiones",
 };
 
 function postImage(post: ArchivePost) {
@@ -27,101 +32,92 @@ function formatDate(date: string) {
   });
 }
 
-export default function WrittenArchive({ posts }: { posts: ArchivePost[] }) {
-  const [activeSlug, setActiveSlug] = useState(posts[0]?.slug ?? "");
-  const prefersReducedMotion = useReducedMotion();
-  const activePost = posts.find((post) => post.slug === activeSlug) ?? posts[0];
+// Evita que una palabra de una o dos letras quede sola al final de un renglón
+// y mantiene en un mismo renglón un paréntesis corto: "Por qué leemos / (o por qué deberíamos)".
+function keepShortWordsTogether(text: string) {
+  return text
+    .replace(/\([^)]{1,24}\)/g, (group) => group.replace(/ /g, " "))
+    .replace(/(^|[\s(¿¡])(\p{L}{1,2}) /gu, "$1$2 ");
+}
 
-  if (!activePost) return null;
+function Meta({ post, size }: { post: ArchivePost; size: "featured" | "card" }) {
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <span className={`font-article italic leading-[1.125rem] text-blue ${size === "featured" ? "text-[0.9375rem]" : "text-sm"}`}>
+        {categoryLabels[post.category] ?? post.category}
+      </span>
+      <time className="text-[0.6875rem] font-semibold uppercase leading-[0.875rem] tracking-[0.13em] text-black/60" dateTime={post.date}>
+        {formatDate(post.date)}
+      </time>
+    </div>
+  );
+}
+
+// Todas las portadas comparten el mismo formato 3:4: las verticales se ven casi enteras y ninguna se agranda más que las demás.
+function Cover({ post, sizes, eager = false }: { post: ArchivePost; sizes: string; eager?: boolean }) {
+  return (
+    <div className="relative aspect-[3/4] w-full overflow-hidden">
+      <Image
+        src={postImage(post)}
+        alt=""
+        fill
+        sizes={sizes}
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
+        className="museum-image object-cover transition-transform duration-300 ease-out group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      />
+    </div>
+  );
+}
+
+export default function WrittenArchive({ posts }: { posts: ArchivePost[] }) {
+  const [featured, ...rest] = posts;
+
+  if (!featured) return null;
 
   return (
-    <section className="relative isolate min-h-[40rem] overflow-hidden bg-blue text-white" aria-label="Archivo de escritos">
-      <AnimatePresence initial={false} mode="sync">
-        <motion.div
-          key={activePost.slug}
-          className="absolute inset-0"
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: "easeOut" }}
-        >
-          <Image
-            src={postImage(activePost)}
-            alt=""
-            fill
-            sizes="(max-width: 1023px) 100vw, 75vw"
-            className="object-cover"
-            fetchPriority="high"
-          />
-          <div className="absolute inset-0 bg-black/45" />
-        </motion.div>
-      </AnimatePresence>
-
-      <div className="relative z-10 grid min-h-[40rem] lg:grid-cols-[minmax(0,1fr)_minmax(20rem,38%)]">
-        <motion.article
-          key={activePost.slug}
-          className="flex min-h-[34rem] flex-col justify-end px-6 py-10 sm:px-10 sm:py-12 lg:min-h-[40rem] lg:px-12 lg:py-14"
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: "easeOut" }}
-          aria-live="polite"
-        >
-          <h2 className="max-w-3xl text-[clamp(2.4rem,5vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.045em]">
-            {activePost.title}
+    <section aria-label="Archivo de escritos">
+      {/* El enlace del título se estira sobre toda la tarjeta: cualquier parte abre el escrito. */}
+      <article className="group relative grid gap-y-8 md:grid-cols-3 md:items-end md:gap-x-9">
+        <div className="max-w-sm md:max-w-none">
+          <Cover post={featured} sizes="(max-width: 767px) min(24rem, 100vw), 24vw" eager />
+        </div>
+        <div className="md:col-span-2">
+          <h2 className="max-w-[41.25rem] text-balance text-[clamp(2.4rem,4.45vw,4rem)] font-bold leading-[0.98] tracking-[-0.04em] text-blue">
+            <Link href={`/escritos/${featured.slug}`} className="decoration-1 underline-offset-[0.12em] after:absolute after:inset-0 group-hover:underline">
+              {keepShortWordsTogether(featured.title)}
+            </Link>
           </h2>
-          <time className="mt-5 text-[0.65rem] font-medium tracking-[0.06em] text-white/90" dateTime={activePost.date}>
-            {formatDate(activePost.date)}
-          </time>
-          <div className="font-article mt-5 max-w-2xl text-base leading-7 text-white/90 sm:text-lg">
-            {activePost.description}
+          <div className="mt-5.5">
+            <Meta post={featured} size="featured" />
           </div>
-          <Link
-            href={`/escritos/${activePost.slug}`}
-            className="mt-8 inline-flex min-h-12 w-fit items-center border-b border-white text-xs font-bold uppercase tracking-[0.14em] text-white transition-opacity duration-200 hover:opacity-70"
-          >
+          <p className="font-article mt-5.5 max-w-[35rem] text-xl leading-8 text-black/72">{featured.description}</p>
+          <span aria-hidden="true" className="mt-7.5 inline-block border-b border-blue pb-2.5 text-xs font-bold uppercase leading-none tracking-[0.14em] text-blue">
             Leer escrito
-          </Link>
-        </motion.article>
+          </span>
+        </div>
+      </article>
 
-        <aside className="bg-blue/35 p-4 sm:p-6" aria-label="Seleccionar un escrito">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            {posts.map((post, index) => {
-              const active = post.slug === activePost.slug;
-
-              return (
-                <button
-                  key={post.slug}
-                  type="button"
-                  onClick={() => setActiveSlug(post.slug)}
-                  aria-pressed={active}
-                  aria-label={`Mostrar ${post.title} como escrito principal`}
-                  className={`group relative min-h-40 overflow-hidden text-left transition-opacity duration-200 ${active ? "opacity-100" : "opacity-80 hover:opacity-100"}`}
-                >
-                  <Image
-                    src={postImage(post)}
-                    alt=""
-                    fill
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 30vw"
-                    className="museum-image object-cover transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transform-none"
-                  />
-                  <div className={`absolute inset-0 transition-colors duration-200 ${active ? "bg-blue/35" : "bg-black/50"}`} />
-                  <div className="relative flex min-h-40 flex-col justify-end p-5">
-                    <div className="absolute right-4 top-2 text-5xl font-bold leading-none text-white/80">
-                      {String(index + 1).padStart(2, "0")}
-                    </div>
-                    <div className="pr-14 text-lg font-bold leading-tight tracking-[-0.025em] text-white">
-                      {post.title}
-                    </div>
-                    <time className="mt-2 text-[0.65rem] font-medium tracking-[0.05em] text-white/85" dateTime={post.date}>
-                      {formatDate(post.date)}
-                    </time>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </aside>
-      </div>
+      {rest.length > 0 && (
+        <ul className="mt-20 grid gap-y-16 sm:grid-cols-2 sm:gap-x-9 md:grid-cols-3 lg:mt-28 lg:gap-y-20">
+          {rest.map((post) => (
+            <li key={post.slug}>
+              <article className="group relative">
+                <Cover post={post} sizes="(max-width: 639px) 100vw, (max-width: 767px) 45vw, 24vw" />
+                <h3 className="mt-5 text-balance text-2xl font-bold leading-[1.125] tracking-[-0.025em] text-blue">
+                  <Link href={`/escritos/${post.slug}`} className="decoration-1 underline-offset-[0.14em] after:absolute after:inset-0 group-hover:underline">
+                    {keepShortWordsTogether(post.title)}
+                  </Link>
+                </h3>
+                <div className="mt-2.5">
+                  <Meta post={post} size="card" />
+                </div>
+                <p className="font-article mt-3.5 line-clamp-2 text-base leading-[1.625rem] text-black/72">{post.description}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
