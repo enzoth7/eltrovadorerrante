@@ -52,7 +52,7 @@ export default async function ViajesPage() {
       <header className="grid min-h-[calc(100vh-62px)] lg:grid-cols-[1.05fr_.95fr]">
         <div className="flex flex-col justify-between px-6 py-16 sm:px-8 md:py-20 pb-12 lg:pb-20">
           <h1 className="text-[clamp(4.6rem,13vw,12rem)] font-bold uppercase leading-[0.78] tracking-[-0.075em] text-blue">Viajes</h1>
-          <div className="font-article mt-16 max-w-2xl text-2xl leading-9 text-black/72 md:text-3xl md:leading-10">Hay ciudades que se visitan y otras que cambian el modo en que uno entiende el tiempo, la distancia y la idea de hogar.</div>
+          <div className="font-article mt-16 max-w-2xl text-xl leading-8 text-black/72">Hay ciudades que se visitan y otras que cambian el modo en que uno entiende el tiempo, la distancia y la idea de hogar.</div>
         </div>
         <div className="relative h-full min-h-[62vh] lg:min-h-[calc(100vh-62px)] overflow-hidden bg-blue">
           <Image src= "/assets/villefranche.jpg" alt="Costa mediterránea de Villefranche-sur-Mer" fill priority sizes="(max-width: 1024px) 100vw, 48vw" className="museum-image object-cover" />

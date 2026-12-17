@@ -58,8 +58,8 @@ export default async function HomePage() {
       <section className="bg-white px-5 py-20 sm:px-8 lg:pb-[6.25rem] lg:pt-10">
         <div className="mx-auto w-full max-w-[1440px]">
           <div className="mb-10 text-center lg:mb-[2.9rem]">
-            <h2 className="text-5xl font-bold uppercase tracking-[-0.06em] text-blue lg:text-[55px]">Escritos</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-black/65 lg:mt-4 lg:text-xs lg:leading-normal">
+            <h2 className="text-[clamp(3rem,5vw,4.5rem)] font-bold uppercase leading-none tracking-[-0.06em] text-blue">Escritos</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-6 text-black/65 lg:mt-4">
               Una colección de reflexiones, pensamientos y formas de mirar el mundo, la vida y la cultura.
             </p>
           </div>
@@ -116,10 +116,10 @@ export default async function HomePage() {
       <section className="flex flex-col bg-blue text-white md:flex-row">
         <div className="flex min-h-[420px] w-full items-center justify-center px-8 py-20 md:w-[50%] md:min-h-[600px] md:px-[7vw]">
           <div className="w-full max-w-md">
-            <h2 className="text-center text-[clamp(3.5rem,5vw,4.5rem)] font-bold uppercase leading-none tracking-[-0.05em] sm:text-left">
+            <h2 className="text-center text-[clamp(3rem,5vw,4.5rem)] font-bold uppercase leading-none tracking-[-0.05em] sm:text-left">
               Podcast
             </h2>
-            <p className="mt-6 text-left text-sm leading-6 text-white/75 sm:text-base">
+            <p className="mt-6 text-left text-base leading-6 text-white/75">
               Historias, ideas y conversaciones para escuchar con otro ritmo, más allá de la página.
             </p>
             <div className="mt-10 flex justify-center sm:justify-start">
@@ -167,12 +167,12 @@ export default async function HomePage() {
         <Image src="/assets/vsco_072626 (3).jpg" alt="Enzo ante un paisaje de montaña" fill sizes="100vw" className="museum-image object-cover object-center md:object-[center_42%]" />
         <div className="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-blue/55" />
         <div className="relative min-h-[34rem] md:min-h-[28rem]">
-          <h2 className="absolute right-[6vw] top-12 text-right text-[clamp(2.6rem,4.3vw,4.2rem)] font-bold uppercase leading-[0.9] tracking-[-0.06em] text-blue md:top-8">
+          <h2 className="absolute right-[6vw] top-12 text-right text-[clamp(3rem,5vw,4.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.06em] text-blue md:top-8">
             <Link href="/viajes" className="transition-opacity hover:opacity-80">
               Viajes y <br className="md:hidden" />anécdotas
             </Link>
           </h2>
-          <p className="absolute bottom-12 left-[5vw] max-w-lg text-base leading-7 text-white/90 md:bottom-8">
+          <p className="absolute bottom-12 left-[5vw] max-w-lg text-base leading-6 text-white/90 md:bottom-8">
             Lugares que dejaron una marca, calles que todavía se caminan y memorías nacidas de la curiosidad y la aventura.
           </p>
         </div>
