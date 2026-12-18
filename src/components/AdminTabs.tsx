@@ -15,7 +15,7 @@ export function AdminTabs() {
 
   return (
     <nav aria-label="Secciones del panel" className="px-6 pt-10 sm:px-8 md:pt-12">
-      <ul className="mx-auto flex max-w-7xl items-end overflow-x-auto border-b border-black">
+      <ul className="mx-auto flex max-w-7xl items-end border-b border-black">
         {TABS.map((tab) => {
           const active = tab.matches(pathname);
           return (
