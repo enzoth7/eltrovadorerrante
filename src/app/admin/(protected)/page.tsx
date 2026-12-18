@@ -74,20 +74,6 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             {posts.length === 0 && <p className="py-16 font-article text-xl">Todavía no hay escritos en el panel.</p>}
           </div>
         )}
-
-        <section className="mt-20 border-t border-black pt-10">
-          <div className="flex flex-wrap items-end justify-between gap-7">
-            <div>
-              <h2 className="text-4xl font-bold leading-none tracking-[-0.035em] text-blue md:text-5xl">Países y lugares</h2>
-              <p className="mt-4 max-w-2xl font-article text-lg leading-relaxed text-black/65">
-                Escribí o corregí la descripción que acompaña cada país y cada ciudad en la web.
-              </p>
-            </div>
-            <Link className="bg-blue px-7 py-4 text-xs font-bold uppercase tracking-[0.13em] text-white hover:bg-black" href="/admin/lugares">
-              Editar lugares
-            </Link>
-          </div>
-        </section>
       </div>
     </main>
   );

@@ -23,7 +23,6 @@ export default async function AdminPlacesPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-black/55">Contenido editorial</p>
             <h1 className="mt-3 text-5xl font-bold leading-none tracking-[-0.045em] text-blue md:text-7xl">Lugares</h1>
           </div>
-          <Link className="text-xs font-bold uppercase tracking-[0.12em] underline underline-offset-4" href="/admin">Volver a escritos</Link>
         </div>
 
         <div className="mt-12 grid gap-x-12 gap-y-16 md:grid-cols-2">
